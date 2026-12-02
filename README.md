@@ -30,6 +30,7 @@ Ele é público de propósito: no plano gratuito do GitHub, só repositório `.g
 | [LABELS.md](docs/LABELS.md) | O que cada label quer dizer |
 | [ASSETS.md](docs/ASSETS.md) | Regras de imagem, pixel art, proveniência e consentimento |
 | [HOSPEDAR-NO-FORUM.md](docs/HOSPEDAR-NO-FORUM.md) | Página HTML no fórum com CSS e JS no `forum-assets` (Pages, reserva no jsDelivr, SRI) |
+| [DEMANDAS-NO-FORUM.md](docs/DEMANDAS-NO-FORUM.md) | Como os setores mandam demanda pela Central DEV, sem GitHub, e como a liderança do Departamento atende |
 | [MANUTENCAO.md](docs/MANUTENCAO.md) | Continuidade: quem sai, quem entra, revisão trimestral, token, recriar tudo |
 
 ## Scripts (`scripts/`)
