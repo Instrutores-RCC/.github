@@ -101,6 +101,20 @@ jobs:
           fi
           exit $falhou
 
+      # Portão de sigilo (docs/SIGILO.md): conteúdo restrito por cargo não entra no git.
+      # O script vem deste repositório público, não do PR, para o PR não poder trocar a regra.
+      - uses: actions/checkout@v7
+        with:
+          repository: Instrutores-RCC/.github
+          ref: main
+          path: .portao-sigilo
+          persist-credentials: false
+
+      - name: Nada restrito por cargo no PR
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 .portao-sigilo/scripts/sigilo.py "$BASE"
+
       - name: Rodar testes
         if: inputs.teste != ''
         run: ${{ inputs.teste }}
