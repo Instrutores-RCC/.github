@@ -46,10 +46,8 @@ PERM_GERAL = {
     "aprendizes-dev": "triage",
 }
 
-# Aprendiz precisa subir branch para abrir PR, e o fork de privado é desligado na org.
-# Nos repositórios de missão (mentoria/banco-de-missoes.md do departamento-dev) o
-# aprendizes-dev ganha push no lugar do triage de PERM_GERAL.
-REPOS_DE_MISSAO = {"central-do-src", "ouvidoria-ins", "systemins"}
+# Aprendiz não tem escrita fixa em nenhum repositório: a Central DEV dá escrita direta só no
+# repositório da missão liberada e tira no fim (spec sigilo-por-cargo da central-dev, Luk 19/12/2026).
 
 # Menor privilégio no repositório da configuração da org: só lider-dev e revisores escrevem.
 SO_TRIAGE = {".github": {"desenvolvedores", "designers"}}
@@ -150,8 +148,6 @@ def main():
             for t in topicos:
                 if t.startswith("setor-"):
                     perms[t] = "triage"
-            if repo in REPOS_DE_MISSAO:
-                perms["aprendizes-dev"] = "push"
             for slug in SO_TRIAGE.get(repo, ()):
                 perms[slug] = "triage"
         for slug, perm in perms.items():
