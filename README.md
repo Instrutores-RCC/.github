@@ -83,6 +83,8 @@ jobs:
       teste: "node testes/testa_codigo.js"   # vazio se o projeto não tem testes
 ```
 
+A checagem roda no GitHub. Para usar um runner próprio num repositório **privado**, passe também `runner: "<label do runner>"`. Nunca faça isso em repositório público: o PR de qualquer pessoa rodaria código na sua máquina.
+
 ## Repositório novo
 
 1. `lider-dev` cria a partir do modelo: **Use this template** em `modelo-projeto`.

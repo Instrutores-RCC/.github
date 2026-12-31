@@ -30,11 +30,15 @@ on:
         description: Comando que roda os testes (vazio = sem testes)
         type: string
         default: ""
+      runner:
+        description: Onde o job roda. Runner próprio só em repositório privado, registrado nele.
+        type: string
+        default: ubuntu-latest
 
 jobs:
   checagem:
     if: github.event_name == 'pull_request' && !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 15
     # Push novo no mesmo PR cancela a checagem antiga. Nome diferente do concurrency do pr.yml de propósito.
     concurrency:
